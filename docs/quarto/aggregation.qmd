@@ -1,0 +1,194 @@
+---
+format: gfm
+title: Aggregation
+---
+
+## Aggregation Methods
+
+This page shows how the package aggregates estimated cohort-time $LATT(e,t)$s
+into the main summary measures used in the paper: event-study effects by
+horizon, balanced event-study effects, cohort-specific effects, calendar-time
+effects, cumulative calendar-time effects, and overall effects.
+
+
+```{python} 
+# | echo: false
+import numpy as np
+np.random.seed(42)
+```
+
+
+```{python}
+import idid
+
+data = idid.sim_stag_panel(n=10_000, T=5, E_cohorts=[0, 2, 3, 4, 5])
+res = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=True,
+    verbose=False,
+)
+dynamic = idid.agg_latt(res, method="dynamic")
+dynamic.summary()
+```
+
+The `method` argument accepts {py:data}`AggMethod <idid._types.AggMethod>`.
+
+| Method | Description |
+| --- | --- |
+| `"dynamic"` | aggregate by event-time horizon `l := t - E` |
+| `"dynamic_bal"` | balanced event-time aggregation |
+| `"cohort"` | aggregate by exposure cohort |
+| `"group"` | alias for cohort aggregation |
+| `"calendar"` | aggregate by calendar time |
+| `"calendar_cumu"` | cumulative calendar-time aggregation |
+| `"simple"` | aggregate all post-exposure LATTs |
+
+## Weighted Estimands
+
+The general weighted estimand has the form:
+
+$$
+	\theta = \sum_{e \in \mathcal{E}} \sum_{t = 2}^{\mathcal{T}} w(e,t)\, LATT(e,t),
+$$
+where $w(e,t)$ denotes a weighting scheme.
+
+The figure below is the overview of the different weighted estimands and their
+weights from the paper:
+
+![](figs/table_weighted.svg)
+
+The corresponding `idid.agg_latt(..., method=...)` mappings for the
+complier-weighted IDiD aggregations are:
+
+| Paper parameter | Code |
+| --- | --- |
+| $\theta^{IV}_{es}(l)$ | `"dynamic"` |
+| $\theta^{IV}_{bal,es}(l,l')$ | `"dynamic_bal"` |
+| $\theta^{IV}_{sel}(\tilde{e})$ | `"cohort"` or `"group"` |
+| $\theta^{IV}_{c}(\tilde{t})$ | `"calendar"` |
+| $\theta^{cumm,IV}_{c}(\tilde{t})$ | `"calendar_cumu"` |
+| $\theta^{o,IV}_{W}$ | `"simple"` |
+| $\theta^{o,IV}_{sel}$ | overall summary reported by `"cohort"` / `"group"` |
+
+
+When `complier_weighted=False`, `agg_latt` switches to the CSA-style
+aggregations corresponding to the lower row of the figure:
+
+| Paper parameter | Code |
+| --- | --- |
+| $\theta_{es}(l)$ | `method="dynamic", complier_weighted=False` |
+| $\theta_{bal,es}(l,l')$ | `method="dynamic_bal", complier_weighted=False` |
+| $\theta_{sel}(\tilde{e})$ | `method="cohort"` or `"group", complier_weighted=False` |
+| $\theta_{c}(\tilde{t})$ | `method="calendar", complier_weighted=False` |
+| $\theta^{cumm}_{c}(\tilde{t})$ | `method="calendar_cumu", complier_weighted=False` |
+| $\theta^{o}_{W}$ | `method="simple", complier_weighted=False` |
+| $\theta^{o}_{sel}$ | overall summary from `method="cohort"` / `"group", complier_weighted=False` |
+
+## Examples
+
+### Dynamic Effects
+
+```{python}
+dynamic = idid.agg_latt(res, method="dynamic")
+dynamic.summary()
+```
+
+```{python} 
+fig, ax = dynamic.plot()
+```
+
+### Dynamic Balanced Effects
+
+```{python}
+dynamic_bal = idid.agg_latt(res, method="dynamic")
+dynamic_bal.summary()
+```
+
+```{python} 
+fig, ax = dynamic_bal.plot()
+```
+
+### Cohort Effects
+
+```{python}
+cohort = idid.agg_latt(res, method="cohort")
+cohort.summary()
+```
+
+```{python} 
+fig, ax = cohort.plot()
+```
+
+### Calendar Effects
+
+```{python}
+calendar = idid.agg_latt(res, method="calendar")
+calendar.summary()
+```
+
+```{python} 
+fig, ax = calendar.plot()
+```
+
+### Cumulative Calendar Effects
+
+```{python}
+calendar_cumu = idid.agg_latt(res, method="calendar_cumu")
+calendar_cumu.summary()
+```
+
+```{python} 
+fig, ax = calendar_cumu.plot()
+```
+
+### Simple Overall Effect
+
+```{python}
+simple = idid.agg_latt(res, method="simple")
+simple.summary()
+```
+
+## Simultaneous Confidence Bands
+
+Use `boot=True` to compute multiplier bootstrap standard errors and
+simultaneous confidence bands.
+
+```{python}
+dynamic_b = idid.agg_latt(
+    res,
+    method="dynamic",
+    boot=True,
+    B=999,
+)
+dynamic_b.summary()
+```
+
+The `boot.c` value is the critical value used for the simultaneous confidence
+band.
+
+```{python} 
+print(dynamic_b.boot.c)
+```
+
+We can compare the simultaneous confidence bands with the pointwise as:
+
+```{python} 
+from idid.plotting import plot_agg
+from matplotlib import pyplot as plt
+
+fig, ax = plot_agg(
+    [dynamic, dynamic_b],
+    labels=[
+        "Dynamic",
+        "Dynamic (Simultaneous)",
+    ],
+)
+```

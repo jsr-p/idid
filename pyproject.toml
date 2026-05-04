@@ -1,0 +1,98 @@
+[project]
+name = "idid-py"
+dynamic = ["version"]
+description = "idid: instrumented difference-in-differences"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "jsr-p", email = "jsr-p@sodas.ku.dk" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "polars>=1.21.0",
+    "pyarrow>=19.0.0",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.14.6",
+    "tqdm>=4.67.1",
+    "scikit-learn>=1.8.0",
+    "tabulate>=0.9.0",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/jsr-p/idid"
+Documentation = "https://jsr-p.github.io/idid"
+Repository = "https://github.com/jsr-p/idid"
+
+[project.scripts]
+didtools = "idid:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = [
+  "src/idid/**",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml"
+]
+exclude = [
+  "src/idid/_ext/**",
+  "examples/**",
+  "figs/**",
+  "docs/**",
+  "tests/**",
+  "*.qmd",
+  "*.lock",
+  "Justfile"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/idid"]
+
+[tool.hatch.version]
+path = "src/idid/__init__.py"
+
+[dependency-groups]
+dev = [
+    "csa",
+    "click>=8.1.8",
+    "ipdb>=0.13.13",
+    "pdbpp>=0.12.0.post1",
+    "pytest>=8.3.4",
+    "pyyaml>=6.0.2",
+    "typer>=0.24.1",
+    "tabx-py",
+    # sphinx
+    "furo>=2024.8.6",
+    "myst-parser>=4.0.1",
+    "sphinx>=8.2.3",
+    "sphinx-autobuild>=2024.10.3",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-rtd-theme>=3.0.2",
+    "jupyter>=1.1.1",
+    "sphinx-autodoc2",
+]
+
+# Extra
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+# extend-select = ["I"]
+# ignore = ["F401", "E741", "E731"]
+
+[tool.uv.sources]
+tabx-py = { git = "https://github.com/jsr-p/tabx" }
+csa = { git = "https://github.com/jsr-p/csa-py" }
+sphinx-autodoc2 = { git = "https://github.com/jsr-p/sphinx-autodoc2" }

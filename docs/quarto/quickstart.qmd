@@ -1,0 +1,266 @@
+---
+format: gfm
+---
+
+## Quickstart
+
+This page shows how to use the package on a simulated example.
+We first generate panel data, inspect its basic evolution, then estimate the
+cohort-time $LATT(e, t)$ parameters, and finally aggregate them into event-study effects.
+We also show how to specify a DML estimator in [DML](#dml).
+The repeated cross-sections case has the exact same syntax; only the simulated
+data differs.
+
+### Installation
+
+Install the package from PyPI with:
+
+```bash
+uv pip install idid-py
+```
+
+or install the local development version with:
+
+```bash
+git clone https://github.com/jsr-p/idid && cd idid
+uv sync
+```
+
+### Panel data
+
+#### Data
+
+```{python} 
+import numpy as np
+import polars as pl
+
+import idid
+
+np.random.seed(40)
+n = 10_000
+E_cohorts = [0, 2, 3, 4, 5]
+T = max(E_cohorts)
+
+data = idid.sim_stag_panel(n=n, T=T, E_cohorts=E_cohorts)
+
+with pl.Config(tbl_rows=10, tbl_cols=10):
+    print(data.head(10))
+```
+
+Plotting the evolution of the treatment and outcome gives:
+
+```{python} 
+#| echo: true
+from idid.plotting import plot_evolution, summarize_evolution
+
+fig, ax = plot_evolution(
+    summarize_evolution(data),
+    include_bands=True,
+)
+fig
+```
+
+The true simulated effects are $LATT(e, t) = 1$ for all $e \geq t$.
+
+#### Estimating all LATT(e, t)s
+
+```{python} 
+res = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=True,
+    verbose=False,
+)
+print(res)
+```
+
+We can inspect the estimates as a DataFrame:
+
+```{python}
+with pl.Config(tbl_rows=10, tbl_cols=10):
+  print(res.estimates)
+```
+
+or print out a summary:
+
+```{python}
+res.summary()
+```
+
+The `IDidResult` result object is documented in {py:class}`IDidResult <idid.estimators.IDidResult>`.
+
+
+#### Aggregated Effects
+
+```{python} 
+agg = idid.agg_latt(res, method="dynamic")
+print(agg)
+```
+
+These correspond to estimates of the $\{\theta^{IV}_{es}(l) : l \in
+\{0,1,\ldots,h\}\}$ parameters of the paper.
+
+Again, we can inspect the estimates as a DataFrame:
+
+```{python}
+print(agg.estimates)
+```
+
+or print out a summary:
+
+```{python}
+agg.summary()
+```
+
+The `AggLattResult` result object is documented in
+{py:class}`AggLattResult <idid.aggregate.AggLattResult>`.
+See also extended guide in [Aggregation](aggregation).
+
+##### Multiplier Bootstrap and Simultaneous Confidence Bands
+
+We can conduct multiplier bootstrap to obtain simultaneous confidence bands on
+all the event study parameters:
+
+
+```{python} 
+agg_b = idid.agg_latt(res, method="dynamic", boot=True)
+agg_b.summary()
+```
+
+Comparing the two in a figure:
+
+
+```{python} 
+from idid.plotting import plot_agg
+from matplotlib import pyplot as plt
+
+fig, ax = plot_agg(
+    [agg, agg_b],
+    labels=[
+        "Dynamic",
+        "Dynamic (Simultaneous)",
+    ],
+)
+```
+
+---
+
+
+#### DML
+
+Using linear regression for the outcome nuisance model and `FastLogit` for the
+treatment nuisance models:
+
+```{python}
+from idid.nuisance_estimators import OLS, FastLogit
+
+
+res_dml = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dml",
+    dml_kwargs={
+        "nfolds": 5,
+        "m_m": OLS(),
+        "g_m": FastLogit(),
+        "p_m": FastLogit(),
+    },
+    balanced=True,
+    verbose=False,
+)
+
+res_dml.summary()
+```
+
+`FastLogit` comes from
+[`fastlr`](https://github.com/jsr-p/idid/blob/main/src/idid/logreg.py).
+
+Using sklearn objects for the nuisance models:
+
+```{python}
+from sklearn.linear_model import LinearRegression, LogisticRegression
+
+
+res_dml_sk = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dml",
+    dml_kwargs={
+        "nfolds": 5,
+        "m_m": LinearRegression(),
+        "g_m": LogisticRegression(),
+        "p_m": LogisticRegression(),
+    },
+    balanced=True,
+    verbose=False,
+)
+
+res_dml_sk.summary()
+```
+
+The `dml_kwargs` argument is documented in {py:class}`DMLKwargs <idid._types.DMLKwargs>`.
+
+---
+
+### Repeated cross-sections
+
+The repeated cross-section case is handled analogously to the panel case; the
+only difference is setting `balanced=False` in the `estimate` function.
+
+```{python} 
+import numpy as np
+import polars as pl
+
+import idid
+
+np.random.seed(40)
+n = 10_000
+E_cohorts = [0, 2, 3, 4, 5]
+T = max(E_cohorts)
+
+data = idid.sim_stag_rc(n=n, T=T, E_cohorts=E_cohorts)
+
+with pl.Config(tbl_rows=10, tbl_cols=10):
+    print(data.head(10))
+```
+
+```{python} 
+res = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=False,
+    verbose=False,
+)
+res.summary()
+```
+
+```{python} 
+agg = idid.agg_latt(res, method="dynamic")
+print(agg.estimates)
+```

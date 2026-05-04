@@ -1,0 +1,106 @@
+---
+title: "idid: instrumented difference-in-differences"
+format: gfm
+toc: false
+---
+
+`idid` implements instrumented difference-in-differences (IDiD) estimators for
+cohort-time local average treatment effects on the treated, $LATT(e,t)$. The
+package covers both balanced panel data and repeated cross-sections, and
+includes the doubly robust (DR) and double machine learning (DML) estimators
+developed in {PAPER}. It also provides tools for aggregating cohort-time effects
+into event-study and summary parameters, together with plotting utilities for
+inspecting the aggregated effects.
+
+## Installation
+
+```bash
+uv pip install git+https://github.com/jsr-p/idid
+```
+
+or from PyPi:
+
+```bash
+uv pip install idid-py
+```
+
+### Try it out
+
+With [uv](https://docs.astral.sh/uv/) run the following:
+
+```bash
+uv run --with "git+https://github.com/jsr-p/idid" python -i -c '
+import idid
+import polars as pl
+
+res = idid.estimate(
+    data=(data := idid.sim_stag_panel(n=10_000, T=5, E_cohorts=[0, 2, 3, 4, 5])),
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=True,
+    verbose=False,
+)
+print(res)
+res.summary()
+'
+```
+and inspect the results in the interactive shell.
+
+## Minimal Example
+
+```{python} 
+# | echo: false
+import numpy as np
+np.random.seed(42)
+```
+
+```{python}
+import idid
+
+data = idid.sim_stag_panel(n=10_000, T=5, E_cohorts=[0, 2, 3, 4, 5])
+print(data.head())
+```
+
+```{python} 
+res = idid.estimate(
+    data,
+    cohort="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=True,
+    verbose=False,
+)
+res.summary()
+```
+
+```{python} 
+dynamic = idid.agg_latt(res, method="dynamic")
+dynamic.summary()
+```
+
+## Documentation
+
+For the user guide, see the [documentation](https://jsr-p.github.io/idid/),
+in particular the [quickstart](https://jsr-p.github.io/idid/quickstart).
+
+## Replication of simulation experiments from paper
+
+Run `just replication`.
+
+See the [Justfile](Justfile) and [scripts/sim_exps.py](scripts/sim_exps.py).
+
+## Notes
+
+- When `control="never"`, the never-exposed cohort must be coded as `E = 0`
+  (compared to the $E = \infty$ notation in the paper).
