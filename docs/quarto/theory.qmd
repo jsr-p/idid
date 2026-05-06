@@ -3,7 +3,7 @@ format: gfm
 title: Theory
 ---
 
-See {PAPER} for a full treatment of the theory.
+See the [paper](https://arxiv.org/abs/2605.03699) for a full treatment of the theory.
 
 ## Setup
 

@@ -19,6 +19,12 @@ Install the package from PyPI with:
 uv pip install idid-py
 ```
 
+or from Github
+
+```bash
+uv pip install git+https://github.com/jsr-p/idid
+```
+
 or install the local development version with:
 
 ```bash

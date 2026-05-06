@@ -8,13 +8,20 @@ proc_sim_exps:
     bash scripts/all_proc.sh
 
 docs:
-    quarto render README.qmd
     quarto render docs/quarto/quickstart.qmd --output-dir ../source
     quarto render docs/quarto/aggregation.qmd --output-dir ../source
     quarto render docs/quarto/examples.py --output-dir ../source
     quarto render docs/quarto/theory.qmd --output-dir ../source
+    quarto render README.qmd
     cp README.md docs/source
     sphinx-build -E -b html docs/source docs/build
+
+docs-sync:
+    touch .wt/gh-pages/.nojekyll
+    rsync -a --delete \
+      --exclude '.git' \
+      --exclude '.gitignore' \
+      docs/build/ .wt/gh-pages/
 
 pypi:
     rm dist/* || true

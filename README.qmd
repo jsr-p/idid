@@ -8,9 +8,15 @@ toc: false
 cohort-time local average treatment effects on the treated, $LATT(e,t)$. The
 package covers both balanced panel data and repeated cross-sections, and
 includes the doubly robust (DR) and double machine learning (DML) estimators
-developed in {PAPER}. It also provides tools for aggregating cohort-time effects
+developed in the [paper](https://arxiv.org/abs/2605.03699). It also provides tools for aggregating cohort-time effects
 into event-study and summary parameters, together with plotting utilities for
 inspecting the aggregated effects.
+
+Links:
+
+- Documentation: <https://jsr-p.github.io/idid/>
+- Paper: [Raaschou-Pedersen (2026)](https://arxiv.org/abs/2605.03699)
+- Repository: <https://github.com/jsr-p/idid>
 
 ## Installation
 
@@ -98,9 +104,14 @@ in particular the [quickstart](https://jsr-p.github.io/idid/quickstart).
 
 Run `just replication`.
 
-See the [Justfile](Justfile) and [scripts/sim_exps.py](scripts/sim_exps.py).
+See the [Justfile](https://github.com/jsr-p/idid/blob/main/Justfile) and [scripts/sim_exps.py](https://github.com/jsr-p/idid/blob/main/scripts/sim_exps.py).
 
 ## Notes
 
 - When `control="never"`, the never-exposed cohort must be coded as `E = 0`
   (compared to the $E = \infty$ notation in the paper).
+
+## Citation
+
+If you use `idid`, please cite
+[Raaschou-Pedersen (2026)](https://arxiv.org/abs/2605.03699).
