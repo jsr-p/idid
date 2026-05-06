@@ -1,0 +1,64 @@
+# {py:mod}`idid`
+
+```{py:module} idid
+```
+
+```{autodoc2-docstring} idid
+:allowtitles:
+```
+
+## Package Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`agg_latt <idid.aggregate.agg_latt>`
+  - ```{autodoc2-docstring} idid.aggregate.agg_latt
+    :summary:
+    ```
+* - {py:obj}`estimate <idid.estimators.estimate>`
+  - ```{autodoc2-docstring} idid.estimators.estimate
+    :summary:
+    ```
+* - {py:obj}`sim_stag_rc <idid.sim.sim_stag_rc>`
+  - ```{autodoc2-docstring} idid.sim.sim_stag_rc
+    :summary:
+    ```
+* - {py:obj}`sim_stag_panel <idid.sim.sim_stag_panel>`
+  - ```{autodoc2-docstring} idid.sim.sim_stag_panel
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} agg_latt(res: idid.estimators.IDidResult, method: idid._types.AggMethod = 'simple', boot: bool = False, B: int = 1000, verbose: bool = False, min_l: int = 0, max_l: int = 10, complier_weighted: bool = True, agg_kwargs: dict[str, typing.Any] | None = None, **extra_kwargs: typing.Any) -> idid.aggregate.AggLattResult
+:canonical: idid.aggregate.agg_latt
+
+```{autodoc2-docstring} idid.aggregate.agg_latt
+```
+````
+
+````{py:function} estimate(data: polars.DataFrame, outcome: str, cohort: str, time: str, unit: str, treatment: str, covariates: list[str] | None = None, balanced: bool = True, control: idid._types.Control = 'never', method: idid._types.Method = 'reg', dml_kwargs: idid._types.DMLKwargs | None = None, num_kwargs: idid._types.OutcomeRegressionKwargs | None = None, den_kwargs: idid._types.OutcomeRegressionKwargs | None = None, verbose: bool = False) -> idid.estimators.IDidResult
+:canonical: idid.estimators.estimate
+
+```{autodoc2-docstring} idid.estimators.estimate
+```
+````
+
+````{py:function} sim_stag_rc(n: int, T: int, E_cohorts: list[int] = [0] + list(range(1, 5)), te_factor: int = 1, tau_d: float = 1, start_period: int = 1, confounded: bool = False, onesided: bool = False, te_varying: bool = False, **kwargs)
+:canonical: idid.sim.sim_stag_rc
+
+```{autodoc2-docstring} idid.sim.sim_stag_rc
+```
+````
+
+````{py:function} sim_stag_panel(n: int, T: int, E_cohorts: list[int] | None = None, te_factor: int = 1, delta: float = 1, start_period: int = 1, confounded: bool = False, onesided: bool = False, te_varying: bool = False, with_group: bool = False, include_extras: bool = False) -> polars.DataFrame
+:canonical: idid.sim.sim_stag_panel
+
+```{autodoc2-docstring} idid.sim.sim_stag_panel
+```
+````

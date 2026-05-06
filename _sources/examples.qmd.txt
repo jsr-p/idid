@@ -1,0 +1,107 @@
+---
+title: Examples
+---
+
+## Examples
+
+See also:
+
+- [Quickstart](quickstart)
+- [Aggregation](aggregation)
+
+## Custom Group Aggregation
+
+You can aggregate cohorts into custom groups by passing a `custom_map` to
+`agg_latt(..., method="cohort_custom")`.
+
+```{python}
+import idid
+
+df = idid.sim_stag_panel(
+    n=2_000,
+    T=5,
+    E_cohorts=[0, 2, 3, 4, 5],
+)
+
+res = idid.estimate(
+    df,
+    group="E",
+    time="t",
+    outcome="Y_t",
+    treatment="D_t",
+    unit="id",
+    covariates=["X"],
+    control="never",
+    method="dr",
+    balanced=True,
+    verbose=False,
+)
+
+custom_map = {
+    2: "2-3",
+    3: "2-3",
+    4: "4-5",
+    5: "4-5",
+}
+
+agg = idid.agg_latt(
+    res,
+    method="cohort_custom",
+    agg_kwargs={"custom_map": custom_map},
+)
+
+print(agg.estimates)
+agg.summary()
+```
+
+---
+
+## Group Difference Aggregation
+
+To estimate differences between two groups, estimate the cohort-time LATTs
+within each group and then call `group_diff_idid`.
+
+```{python}
+import idid
+import polars as pl
+from idid.aggregate import group_diff_idid
+
+df = idid.sim_stag_rc(
+    n=5_000,
+    T=4,
+    E_cohorts=[0, 2, 3, 4],
+    confounded=True,
+    with_group=True,
+)
+
+ests = {}
+for f in [0, 1]:
+    res = idid.estimate(
+        df.filter(pl.col("F").eq(f)).with_columns(
+            id=pl.lit("M" if f == 0 else "F") + pl.col("id").cast(pl.Utf8),
+        ),
+        group="E",
+        time="t",
+        outcome="Y_t",
+        treatment="D_t",
+        unit="id",
+        covariates=["X"],
+        control="never",
+        method="dr",
+        balanced=False,
+        verbose=False,
+    )
+    ests[f] = res
+
+diff = group_diff_idid(
+    ests[1],
+    ests[0],
+    boot=True,
+    max_l=2,
+)
+
+print(diff.estimates)
+diff.summary()
+```
+
+---

@@ -1,0 +1,179 @@
+# {py:mod}`idid.aggregate`
+
+```{py:module} idid.aggregate
+```
+
+```{autodoc2-docstring} idid.aggregate
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AggLattResult <idid.aggregate.AggLattResult>`
+  - ```{autodoc2-docstring} idid.aggregate.AggLattResult
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`agg_latt <idid.aggregate.agg_latt>`
+  - ```{autodoc2-docstring} idid.aggregate.agg_latt
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} AggLattResult
+:canonical: idid.aggregate.AggLattResult
+
+Bases: {py:obj}`idid.utils.ReprMixin`
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult
+```
+
+````{py:attribute} estimates
+:canonical: idid.aggregate.AggLattResult.estimates
+:type: polars.DataFrame
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.estimates
+```
+
+````
+
+````{py:attribute} overall_latt
+:canonical: idid.aggregate.AggLattResult.overall_latt
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.overall_latt
+```
+
+````
+
+````{py:attribute} overall_se
+:canonical: idid.aggregate.AggLattResult.overall_se
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.overall_se
+```
+
+````
+
+````{py:attribute} IF
+:canonical: idid.aggregate.AggLattResult.IF
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.IF
+```
+
+````
+
+````{py:attribute} IF_overall
+:canonical: idid.aggregate.AggLattResult.IF_overall
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.IF_overall
+```
+
+````
+
+````{py:attribute} method
+:canonical: idid.aggregate.AggLattResult.method
+:type: idid._types.AggMethod
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.method
+```
+
+````
+
+````{py:attribute} IFs_weight
+:canonical: idid.aggregate.AggLattResult.IFs_weight
+:type: dict[typing.Any, numpy.ndarray]
+:value: >
+   'field(...)'
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.IFs_weight
+```
+
+````
+
+````{py:attribute} params
+:canonical: idid.aggregate.AggLattResult.params
+:type: idid.aggregate.IDidAggParams
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.params
+```
+
+````
+
+````{py:attribute} boot
+:canonical: idid.aggregate.AggLattResult.boot
+:type: idid.aggregate.AggLattBoot | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.boot
+```
+
+````
+
+````{py:attribute} extra
+:canonical: idid.aggregate.AggLattResult.extra
+:type: dict[str, typing.Any]
+:value: >
+   'field(...)'
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.extra
+```
+
+````
+
+````{py:method} summary()
+:canonical: idid.aggregate.AggLattResult.summary
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.summary
+```
+
+````
+
+````{py:method} plot(*, ax: typing.Any | None = None, fig_path: str | None = None, title: str | None = None, xlabel: str | None = None, ylabel: str = 'Estimate', color: str = '#0072B2') -> tuple[typing.Any, typing.Any]
+:canonical: idid.aggregate.AggLattResult.plot
+
+```{autodoc2-docstring} idid.aggregate.AggLattResult.plot
+```
+
+````
+
+`````
+
+````{py:function} agg_latt(res: idid.estimators.IDidResult, method: idid._types.AggMethod = 'simple', boot: bool = False, B: int = 1000, verbose: bool = False, min_l: int = 0, max_l: int = 10, complier_weighted: bool = True, agg_kwargs: dict[str, typing.Any] | None = None, **extra_kwargs: typing.Any) -> idid.aggregate.AggLattResult
+:canonical: idid.aggregate.agg_latt
+
+```{autodoc2-docstring} idid.aggregate.agg_latt
+```
+````

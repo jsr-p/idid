@@ -1,0 +1,778 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Aggregation" href="aggregation.html"><link rel="prev" title="idid" href="index.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Quickstart - idid documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=31cd6054" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">idid  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">idid  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aggregation.html">Aggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">idid: instrumented difference-in-differences</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="apidocs/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="apidocs/idid/idid.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">idid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="types.html">Types</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/idid/idid.dridid.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">idid.dridid</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/idid/idid.dmlidid.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">idid.dmlidid</span></code></a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/quickstart.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="quickstart">
+<h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h1>
+<p>This page shows how to use the package on a simulated example. We first
+generate panel data, inspect its basic evolution, then estimate the
+cohort-time <span class="math notranslate nohighlight">\(LATT(e, t)\)</span> parameters, and finally aggregate them into
+event-study effects. We also show how to specify a DML estimator in
+<a class="reference internal" href="#dml"><span class="xref myst">DML</span></a>. The repeated cross-sections case has the exact same syntax;
+only the simulated data differs.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<p>Install the package from PyPI with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>idid-py
+</pre></div>
+</div>
+<p>or from Github</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jsr-p/idid
+</pre></div>
+</div>
+<p>or install the local development version with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jsr-p/idid<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>idid
+uv<span class="w"> </span>sync
+</pre></div>
+</div>
+</section>
+<section id="panel-data">
+<h2>Panel data<a class="headerlink" href="#panel-data" title="Link to this heading">¶</a></h2>
+<section id="data">
+<h3>Data<a class="headerlink" href="#data" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="kn">import</span><span class="w"> </span><span class="nn">idid</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">n</span> <span class="o">=</span> <span class="mi">10_000</span>
+<span class="linenos"> 8</span><span class="n">E_cohorts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="linenos"> 9</span><span class="n">T</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">E_cohorts</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="n">data</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">sim_stag_panel</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">E_cohorts</span><span class="o">=</span><span class="n">E_cohorts</span><span class="p">)</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">with</span> <span class="n">pl</span><span class="o">.</span><span class="n">Config</span><span class="p">(</span><span class="n">tbl_rows</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">tbl_cols</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shape: (10, 6)
+┌─────┬─────┬─────┬───────────┬─────┬───────────┐
+│ id  ┆ E   ┆ t   ┆ X         ┆ D_t ┆ Y_t       │
+│ --- ┆ --- ┆ --- ┆ ---       ┆ --- ┆ ---       │
+│ i64 ┆ i64 ┆ i64 ┆ f64       ┆ i64 ┆ f64       │
+╞═════╪═════╪═════╪═══════════╪═════╪═══════════╡
+│ 0   ┆ 0   ┆ 1   ┆ -0.607548 ┆ 0   ┆ -0.682584 │
+│ 0   ┆ 0   ┆ 2   ┆ -0.607548 ┆ 0   ┆ 0.089033  │
+│ 0   ┆ 0   ┆ 3   ┆ -0.607548 ┆ 1   ┆ 3.061392  │
+│ 0   ┆ 0   ┆ 4   ┆ -0.607548 ┆ 0   ┆ 0.186256  │
+│ 0   ┆ 0   ┆ 5   ┆ -0.607548 ┆ 0   ┆ -0.989965 │
+│ 1   ┆ 0   ┆ 1   ┆ -0.126136 ┆ 0   ┆ -0.09219  │
+│ 1   ┆ 0   ┆ 2   ┆ -0.126136 ┆ 0   ┆ -0.620078 │
+│ 1   ┆ 0   ┆ 3   ┆ -0.126136 ┆ 0   ┆ -1.533602 │
+│ 1   ┆ 0   ┆ 4   ┆ -0.126136 ┆ 0   ┆ -0.117459 │
+│ 1   ┆ 0   ┆ 5   ┆ -0.126136 ┆ 0   ┆ 1.390381  │
+└─────┴─────┴─────┴───────────┴─────┴───────────┘
+</pre></div>
+</div>
+<p>Plotting the evolution of the treatment and outcome gives:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span><span class="w"> </span><span class="nn">idid.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_evolution</span><span class="p">,</span> <span class="n">summarize_evolution</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_evolution</span><span class="p">(</span>
+<span class="linenos">4</span>    <span class="n">summarize_evolution</span><span class="p">(</span><span class="n">data</span><span class="p">),</span>
+<span class="linenos">5</span>    <span class="n">include_bands</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">6</span><span class="p">)</span>
+<span class="linenos">7</span><span class="n">fig</span>
+</pre></div>
+</div>
+<p><img alt="" src="_images/cell-3-output-1.png" /></p>
+<p>The true simulated effects are <span class="math notranslate nohighlight">\(LATT(e, t) = 1\)</span> for all <span class="math notranslate nohighlight">\(e \geq t\)</span>.</p>
+</section>
+<section id="estimating-all-latt-e-t-s">
+<h3>Estimating all LATT(e, t)s<a class="headerlink" href="#estimating-all-latt-e-t-s" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">res</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">data</span><span class="p">,</span>
+<span class="linenos"> 3</span>    <span class="n">cohort</span><span class="o">=</span><span class="s2">&quot;E&quot;</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">time</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">outcome</span><span class="o">=</span><span class="s2">&quot;Y_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">treatment</span><span class="o">=</span><span class="s2">&quot;D_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">],</span>
+<span class="linenos"> 9</span>    <span class="n">control</span><span class="o">=</span><span class="s2">&quot;never&quot;</span><span class="p">,</span>
+<span class="linenos">10</span>    <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dr&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>    <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">12</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">13</span><span class="p">)</span>
+<span class="linenos">14</span><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>IDidResult(n=10000, dp=IDidParams(e_col=&#39;E&#39;, t_col=&#39;t&#39;, d_col=&#39;D_t&#39;, y_col=&#39;Y_t&#39;), periods=Periods(...), estimates=DataFrame[10x9; E, t, latt, se, ...], IFs=ndarray(10000, 10), IFs_aet=ndarray(10000, 10))
+</pre></div>
+</div>
+<p>We can inspect the estimates as a DataFrame:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="n">pl</span><span class="o">.</span><span class="n">Config</span><span class="p">(</span><span class="n">tbl_rows</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">tbl_cols</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="linenos">2</span>  <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">estimates</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shape: (10, 9)
+┌─────┬─────┬──────────┬──────────┬──────────┬──────────┬──────┬──────────┬──────────┐
+│ E   ┆ t   ┆ latt     ┆ se       ┆ num      ┆ denom    ┆ ns   ┆ lower    ┆ upper    │
+│ --- ┆ --- ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ ---  ┆ ---      ┆ ---      │
+│ i64 ┆ i64 ┆ f64      ┆ f64      ┆ f64      ┆ f64      ┆ i64  ┆ f64      ┆ f64      │
+╞═════╪═════╪══════════╪══════════╪══════════╪══════════╪══════╪══════════╪══════════╡
+│ 2   ┆ 2   ┆ 1.115836 ┆ 0.230915 ┆ 0.258145 ┆ 0.231346 ┆ 4022 ┆ 0.663243 ┆ 1.568428 │
+│ 2   ┆ 3   ┆ 1.225298 ┆ 0.244773 ┆ 0.268993 ┆ 0.219533 ┆ 4022 ┆ 0.745543 ┆ 1.705053 │
+│ 2   ┆ 4   ┆ 0.966331 ┆ 0.216551 ┆ 0.237252 ┆ 0.245519 ┆ 4022 ┆ 0.541892 ┆ 1.39077  │
+│ 2   ┆ 5   ┆ 0.86206  ┆ 0.24246  ┆ 0.188788 ┆ 0.218997 ┆ 4022 ┆ 0.386838 ┆ 1.337281 │
+│ 3   ┆ 3   ┆ 0.91629  ┆ 0.234961 ┆ 0.20478  ┆ 0.223488 ┆ 4046 ┆ 0.455767 ┆ 1.376814 │
+│ 3   ┆ 4   ┆ 1.062971 ┆ 0.258129 ┆ 0.21958  ┆ 0.206572 ┆ 4046 ┆ 0.557037 ┆ 1.568904 │
+│ 3   ┆ 5   ┆ 0.535162 ┆ 0.251652 ┆ 0.114376 ┆ 0.213722 ┆ 4046 ┆ 0.041925 ┆ 1.028399 │
+│ 4   ┆ 4   ┆ 1.288046 ┆ 0.248529 ┆ 0.27902  ┆ 0.216622 ┆ 3976 ┆ 0.800929 ┆ 1.775164 │
+│ 4   ┆ 5   ┆ 0.749072 ┆ 0.248445 ┆ 0.16084  ┆ 0.214718 ┆ 3976 ┆ 0.26212  ┆ 1.236023 │
+│ 5   ┆ 5   ┆ 0.461413 ┆ 0.223437 ┆ 0.114358 ┆ 0.247844 ┆ 3995 ┆ 0.023476 ┆ 0.899349 │
+└─────┴─────┴──────────┴──────────┴──────────┴──────────┴──────┴──────────┴──────────┘
+</pre></div>
+</div>
+<p>or print out a summary:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Cohort-Time Local Average Treatment Effects on the Treated:
+ E   t    AET(e, t)   LATT(e, t)   Std. Error   [95% Pointwise.   Conf. Band]
+ 2   2       0.2313       1.1158       0.2309            0.6632        1.5684  *
+ 2   3       0.2195       1.2253       0.2448            0.7455        1.7051  *
+ 2   4       0.2455       0.9663       0.2166            0.5419        1.3908  *
+ 2   5       0.2190       0.8621       0.2425            0.3868        1.3373  *
+ 3   3       0.2235       0.9163       0.2350            0.4558        1.3768  *
+ 3   4       0.2066       1.0630       0.2581            0.5570        1.5689  *
+ 3   5       0.2137       0.5352       0.2517            0.0419        1.0284  *
+ 4   4       0.2166       1.2880       0.2485            0.8009        1.7752  *
+ 4   5       0.2147       0.7491       0.2484            0.2621        1.2360  *
+ 5   5       0.2478       0.4614       0.2234            0.0235        0.8993  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Doubly Robust
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">IDidResult</span></code> result object is documented in
+<a class="reference internal" href="apidocs/idid/idid.estimators.html#idid.estimators.IDidResult" title="idid.estimators.IDidResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">IDidResult</span></code></a>.</p>
+</section>
+<section id="aggregated-effects">
+<h3>Aggregated Effects<a class="headerlink" href="#aggregated-effects" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">agg</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">agg_latt</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dynamic&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">agg</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>AggLattResult(method=&#39;dynamic&#39;, overall_latt=0.893323526028491, overall_se=0.1249504706156244, estimates=DataFrame[4x5; l, latt, se, lower, ...], IF=ndarray(10000, 4), IF_overall=ndarray(10000, 1))
+</pre></div>
+</div>
+<p>These correspond to estimates of the <span class="math notranslate nohighlight">\(\{\theta^{IV}_{es}(l) : l \in
+\{0,1,\ldots,h\}\}\)</span> parameters of the paper.</p>
+<p>Again, we can inspect the estimates as a DataFrame:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="n">agg</span><span class="o">.</span><span class="n">estimates</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shape: (4, 5)
+┌─────┬──────────┬──────────┬──────────┬──────────┐
+│ l   ┆ latt     ┆ se       ┆ lower    ┆ upper    │
+│ --- ┆ ---      ┆ ---      ┆ ---      ┆ ---      │
+│ i64 ┆ f64      ┆ f64      ┆ f64      ┆ f64      │
+╞═════╪══════════╪══════════╪══════════╪══════════╡
+│ 0   ┆ 0.931205 ┆ 0.091954 ┆ 0.750976 ┆ 1.111434 │
+│ 1   ┆ 1.015631 ┆ 0.13086  ┆ 0.759145 ┆ 1.272117 │
+│ 2   ┆ 0.764398 ┆ 0.162559 ┆ 0.445783 ┆ 1.083013 │
+│ 3   ┆ 0.86206  ┆ 0.24246  ┆ 0.386838 ┆ 1.337281 │
+└─────┴──────────┴──────────┴──────────┴──────────┘
+</pre></div>
+</div>
+<p>or print out a summary:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">agg</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Overall summary of ATT&#39;s based on event-study/dynamic aggregation:
+  LATT    Std. Error    [95%      Conf. Band]
+0.8933        0.1250    0.6484         1.1382  *
+
+Dynamic effects:
+  Event time    Estimate    Std. Error    [95% Pointwise    Conf. Band]
+           0      0.9312        0.0920            0.7510         1.1114  *
+           1      1.0156        0.1309            0.7591         1.2721  *
+           2      0.7644        0.1626            0.4458         1.0830  *
+           3      0.8621        0.2425            0.3868         1.3373  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Doubly Robust
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">AggLattResult</span></code> result object is documented in
+<a class="reference internal" href="apidocs/idid/idid.aggregate.html#idid.aggregate.AggLattResult" title="idid.aggregate.AggLattResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">AggLattResult</span></code></a>. See also
+extended guide in <a class="reference internal" href="aggregation.html"><span class="doc std std-doc">Aggregation</span></a>.</p>
+<section id="multiplier-bootstrap-and-simultaneous-confidence-bands">
+<h4>Multiplier Bootstrap and Simultaneous Confidence Bands<a class="headerlink" href="#multiplier-bootstrap-and-simultaneous-confidence-bands" title="Link to this heading">¶</a></h4>
+<p>We can conduct multiplier bootstrap to obtain simultaneous confidence
+bands on all the event study parameters:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">agg_b</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">agg_latt</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dynamic&quot;</span><span class="p">,</span> <span class="n">boot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">agg_b</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Overall summary of ATT&#39;s based on event-study/dynamic aggregation:
+  LATT    Std. Error    [95% Simult.    Conf. Band]
+0.8933        0.1246          0.6448         1.1419  *
+
+Dynamic effects:
+  Event time    Estimate    Std. Error    [95% Simult.    Conf. Band]
+           0      0.9312        0.0926          0.7036         1.1588  *
+           1      1.0156        0.1302          0.6956         1.3356  *
+           2      0.7644        0.1640          0.3614         1.1674  *
+           3      0.8621        0.2337          0.2876         1.4366  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Doubly Robust
+Multiplier bootstrap: B=1000, c=2.4580, overall c=1.9942
+</pre></div>
+</div>
+<p>Comparing the two in a figure:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">idid.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_agg</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agg</span><span class="p">(</span>
+<span class="linenos"> 5</span>    <span class="p">[</span><span class="n">agg</span><span class="p">,</span> <span class="n">agg_b</span><span class="p">],</span>
+<span class="linenos"> 6</span>    <span class="n">labels</span><span class="o">=</span><span class="p">[</span>
+<span class="linenos"> 7</span>        <span class="s2">&quot;Dynamic&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span>        <span class="s2">&quot;Dynamic (Simultaneous)&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span>    <span class="p">],</span>
+<span class="linenos">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="" src="_images/cell-11-output-11.png" /></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="dml">
+<h3>DML<a class="headerlink" href="#dml" title="Link to this heading">¶</a></h3>
+<p>Using linear regression for the outcome nuisance model and <code class="docutils literal notranslate"><span class="pre">FastLogit</span></code>
+for the treatment nuisance models:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">idid.nuisance_estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">OLS</span><span class="p">,</span> <span class="n">FastLogit</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="n">res_dml</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="linenos"> 5</span>    <span class="n">data</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">cohort</span><span class="o">=</span><span class="s2">&quot;E&quot;</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">time</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">outcome</span><span class="o">=</span><span class="s2">&quot;Y_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span>    <span class="n">treatment</span><span class="o">=</span><span class="s2">&quot;D_t&quot;</span><span class="p">,</span>
+<span class="linenos">10</span>    <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">],</span>
+<span class="linenos">12</span>    <span class="n">control</span><span class="o">=</span><span class="s2">&quot;never&quot;</span><span class="p">,</span>
+<span class="linenos">13</span>    <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dml&quot;</span><span class="p">,</span>
+<span class="linenos">14</span>    <span class="n">dml_kwargs</span><span class="o">=</span><span class="p">{</span>
+<span class="linenos">15</span>        <span class="s2">&quot;nfolds&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="linenos">16</span>        <span class="s2">&quot;m_m&quot;</span><span class="p">:</span> <span class="n">OLS</span><span class="p">(),</span>
+<span class="linenos">17</span>        <span class="s2">&quot;g_m&quot;</span><span class="p">:</span> <span class="n">FastLogit</span><span class="p">(),</span>
+<span class="linenos">18</span>        <span class="s2">&quot;p_m&quot;</span><span class="p">:</span> <span class="n">FastLogit</span><span class="p">(),</span>
+<span class="linenos">19</span>    <span class="p">},</span>
+<span class="linenos">20</span>    <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">21</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">22</span><span class="p">)</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="n">res_dml</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Cohort-Time Local Average Treatment Effects on the Treated:
+ E   t    AET(e, t)   LATT(e, t)   Std. Error   [95% Pointwise.   Conf. Band]
+ 2   2       0.2311       1.1174       0.2313            0.6641        1.5707  *
+ 2   3       0.2190       1.2323       0.2456            0.7510        1.7137  *
+ 2   4       0.2453       0.9707       0.2169            0.5455        1.3959  *
+ 2   5       0.2187       0.8720       0.2431            0.3955        1.3485  *
+ 3   3       0.2237       0.9163       0.2348            0.4561        1.3766  *
+ 3   4       0.2073       1.0554       0.2573            0.5510        1.5598  *
+ 3   5       0.2139       0.5332       0.2517            0.0399        1.0265  *
+ 4   4       0.2166       1.2848       0.2487            0.7973        1.7723  *
+ 4   5       0.2141       0.7480       0.2495            0.2590        1.2370  *
+ 5   5       0.2474       0.4659       0.2236            0.0276        0.9041  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Double Machine Learning
+DML nuisance models: m_m=OLS, g_m=FastLogit, p_m=FastLogit
+DML cross-fitting folds: 5
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FastLogit</span></code> comes from
+<a class="reference external" href="https://github.com/jsr-p/idid/blob/main/src/idid/logreg.py"><code class="docutils literal notranslate"><span class="pre">fastlr</span></code></a>.</p>
+<p>Using sklearn objects for the nuisance models:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="n">res_dml_sk</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="linenos"> 5</span>    <span class="n">data</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">cohort</span><span class="o">=</span><span class="s2">&quot;E&quot;</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">time</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">outcome</span><span class="o">=</span><span class="s2">&quot;Y_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span>    <span class="n">treatment</span><span class="o">=</span><span class="s2">&quot;D_t&quot;</span><span class="p">,</span>
+<span class="linenos">10</span>    <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">],</span>
+<span class="linenos">12</span>    <span class="n">control</span><span class="o">=</span><span class="s2">&quot;never&quot;</span><span class="p">,</span>
+<span class="linenos">13</span>    <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dml&quot;</span><span class="p">,</span>
+<span class="linenos">14</span>    <span class="n">dml_kwargs</span><span class="o">=</span><span class="p">{</span>
+<span class="linenos">15</span>        <span class="s2">&quot;nfolds&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="linenos">16</span>        <span class="s2">&quot;m_m&quot;</span><span class="p">:</span> <span class="n">LinearRegression</span><span class="p">(),</span>
+<span class="linenos">17</span>        <span class="s2">&quot;g_m&quot;</span><span class="p">:</span> <span class="n">LogisticRegression</span><span class="p">(),</span>
+<span class="linenos">18</span>        <span class="s2">&quot;p_m&quot;</span><span class="p">:</span> <span class="n">LogisticRegression</span><span class="p">(),</span>
+<span class="linenos">19</span>    <span class="p">},</span>
+<span class="linenos">20</span>    <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">21</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">22</span><span class="p">)</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="n">res_dml_sk</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Cohort-Time Local Average Treatment Effects on the Treated:
+ E   t    AET(e, t)   LATT(e, t)   Std. Error   [95% Pointwise.   Conf. Band]
+ 2   2       0.2311       1.1174       0.2313            0.6641        1.5707  *
+ 2   3       0.2190       1.2323       0.2456            0.7510        1.7137  *
+ 2   4       0.2453       0.9707       0.2169            0.5455        1.3959  *
+ 2   5       0.2187       0.8720       0.2431            0.3955        1.3485  *
+ 3   3       0.2237       0.9163       0.2348            0.4561        1.3765  *
+ 3   4       0.2072       1.0554       0.2573            0.5510        1.5598  *
+ 3   5       0.2139       0.5332       0.2517            0.0399        1.0265  *
+ 4   4       0.2166       1.2848       0.2487            0.7974        1.7723  *
+ 4   5       0.2141       0.7480       0.2495            0.2590        1.2370  *
+ 5   5       0.2474       0.4659       0.2236            0.0277        0.9041  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Double Machine Learning
+DML nuisance models: m_m=LinearRegression, g_m=LogisticRegression, p_m=LogisticRegression
+DML cross-fitting folds: 5
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">dml_kwargs</span></code> argument is documented in
+<a class="reference internal" href="types.html#idid._types.DMLKwargs" title="idid._types.DMLKwargs"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMLKwargs</span></code></a>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="repeated-cross-sections">
+<h2>Repeated cross-sections<a class="headerlink" href="#repeated-cross-sections" title="Link to this heading">¶</a></h2>
+<p>The repeated cross-section case is handled analogously to the panel
+case; the only difference is setting <code class="docutils literal notranslate"><span class="pre">balanced=False</span></code> in the <code class="docutils literal notranslate"><span class="pre">estimate</span></code>
+function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="kn">import</span><span class="w"> </span><span class="nn">idid</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">n</span> <span class="o">=</span> <span class="mi">10_000</span>
+<span class="linenos"> 8</span><span class="n">E_cohorts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="linenos"> 9</span><span class="n">T</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">E_cohorts</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="n">data</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">sim_stag_rc</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">E_cohorts</span><span class="o">=</span><span class="n">E_cohorts</span><span class="p">)</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">with</span> <span class="n">pl</span><span class="o">.</span><span class="n">Config</span><span class="p">(</span><span class="n">tbl_rows</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">tbl_cols</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shape: (10, 6)
+┌─────┬─────┬─────┬───────────┬─────┬───────────┐
+│ id  ┆ E   ┆ t   ┆ X         ┆ D_t ┆ Y_t       │
+│ --- ┆ --- ┆ --- ┆ ---       ┆ --- ┆ ---       │
+│ u32 ┆ i64 ┆ i64 ┆ f64       ┆ i64 ┆ f64       │
+╞═════╪═════╪═════╪═══════════╪═════╪═══════════╡
+│ 1   ┆ 5   ┆ 1   ┆ -0.607548 ┆ 0   ┆ 0.01554   │
+│ 2   ┆ 3   ┆ 2   ┆ 0.545059  ┆ 1   ┆ 0.92165   │
+│ 3   ┆ 5   ┆ 3   ┆ 0.188836  ┆ 0   ┆ 1.154266  │
+│ 4   ┆ 0   ┆ 4   ┆ -0.982146 ┆ 0   ┆ 0.417061  │
+│ 5   ┆ 5   ┆ 5   ┆ 0.639967  ┆ 1   ┆ 3.541751  │
+│ 6   ┆ 3   ┆ 1   ┆ 0.842739  ┆ 0   ┆ 2.511837  │
+│ 7   ┆ 2   ┆ 2   ┆ -0.604616 ┆ 1   ┆ 1.386531  │
+│ 8   ┆ 0   ┆ 3   ┆ -0.770702 ┆ 0   ┆ -1.107861 │
+│ 9   ┆ 4   ┆ 4   ┆ 1.446865  ┆ 1   ┆ 4.404883  │
+│ 10  ┆ 5   ┆ 5   ┆ 1.991825  ┆ 1   ┆ 2.465375  │
+└─────┴─────┴─────┴───────────┴─────┴───────────┘
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">res</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">data</span><span class="p">,</span>
+<span class="linenos"> 3</span>    <span class="n">cohort</span><span class="o">=</span><span class="s2">&quot;E&quot;</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">time</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">outcome</span><span class="o">=</span><span class="s2">&quot;Y_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">treatment</span><span class="o">=</span><span class="s2">&quot;D_t&quot;</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">],</span>
+<span class="linenos"> 9</span>    <span class="n">control</span><span class="o">=</span><span class="s2">&quot;never&quot;</span><span class="p">,</span>
+<span class="linenos">10</span>    <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dr&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>    <span class="n">balanced</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">12</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">13</span><span class="p">)</span>
+<span class="linenos">14</span><span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Cohort-Time Local Average Treatment Effects on the Treated:
+ E   t    AET(e, t)   LATT(e, t)   Std. Error   [95% Pointwise.   Conf. Band]
+ 2   2       0.2438       2.2645       0.6899            0.9124        3.6166  *
+ 2   3       0.1709       2.6230       0.9937            0.6753        4.5707  *
+ 2   4       0.1572       2.3952       1.0712            0.2957        4.4947  *
+ 2   5       0.2008       2.0019       0.8194            0.3959        3.6079  *
+ 3   3       0.1715       1.0047       0.9070           -0.7730        2.7824
+ 3   4       0.1882       1.2923       0.8183           -0.3116        2.8962
+ 3   5       0.2526       1.9867       0.6433            0.7259        3.2475  *
+ 4   4       0.2911       0.9887       0.5361           -0.0621        2.0394
+ 4   5       0.3185       1.0436       0.4999            0.0638        2.0234  *
+ 5   5       0.2761       1.7817       0.5973            0.6109        2.9525  *
+---
+Signif. codes: `*&#39; confidence band does not cover 0
+Control group: Never treated
+Estimation Method: Doubly Robust
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">agg</span> <span class="o">=</span> <span class="n">idid</span><span class="o">.</span><span class="n">agg_latt</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;dynamic&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">agg</span><span class="o">.</span><span class="n">estimates</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shape: (4, 5)
+┌─────┬──────────┬──────────┬──────────┬──────────┐
+│ l   ┆ latt     ┆ se       ┆ lower    ┆ upper    │
+│ --- ┆ ---      ┆ ---      ┆ ---      ┆ ---      │
+│ i64 ┆ f64      ┆ f64      ┆ f64      ┆ f64      │
+╞═════╪══════════╪══════════╪══════════╪══════════╡
+│ 0   ┆ 1.538493 ┆ 0.262079 ┆ 1.024819 ┆ 2.052167 │
+│ 1   ┆ 1.521017 ┆ 0.369766 ┆ 0.796275 ┆ 2.245759 │
+│ 2   ┆ 2.144508 ┆ 0.568804 ┆ 1.029653 ┆ 3.259363 │
+│ 3   ┆ 2.001893 ┆ 0.819383 ┆ 0.395903 ┆ 3.607884 │
+└─────┴──────────┴──────────┴──────────┴──────────┘
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="aggregation.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Aggregation</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Home</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, jsr-p
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Quickstart</a><ul>
+<li><a class="reference internal" href="#installation">Installation</a></li>
+<li><a class="reference internal" href="#panel-data">Panel data</a><ul>
+<li><a class="reference internal" href="#data">Data</a></li>
+<li><a class="reference internal" href="#estimating-all-latt-e-t-s">Estimating all LATT(e, t)s</a></li>
+<li><a class="reference internal" href="#aggregated-effects">Aggregated Effects</a><ul>
+<li><a class="reference internal" href="#multiplier-bootstrap-and-simultaneous-confidence-bands">Multiplier Bootstrap and Simultaneous Confidence Bands</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#dml">DML</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#repeated-cross-sections">Repeated cross-sections</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

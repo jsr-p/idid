@@ -1,0 +1,42 @@
+# {py:mod}`idid.dmlidid`
+
+```{py:module} idid.dmlidid
+```
+
+```{autodoc2-docstring} idid.dmlidid
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`latt_dml_panel <idid.dmlidid.latt_dml_panel>`
+  - ```{autodoc2-docstring} idid.dmlidid.latt_dml_panel
+    :summary:
+    ```
+* - {py:obj}`latt_dml_rc <idid.dmlidid.latt_dml_rc>`
+  - ```{autodoc2-docstring} idid.dmlidid.latt_dml_rc
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} latt_dml_panel(X: idid._types.FloatArray, E: idid._types.FloatArray, dY: idid._types.FloatArray, D0: idid._types.FloatArray, D1: idid._types.FloatArray, m_m: idid._types.OutcomeModel, g_m: idid._types.TreatmentModel, p_m: idid._types.TreatmentModel, *, eps: float = 0.01, nfolds: int = 5) -> idid.dridid.DrIDiDRes
+:canonical: idid.dmlidid.latt_dml_panel
+
+```{autodoc2-docstring} idid.dmlidid.latt_dml_panel
+```
+````
+
+````{py:function} latt_dml_rc(X: idid._types.FloatArray, E: idid._types.FloatArray, T: idid._types.FloatArray, Y: idid._types.FloatArray, D: idid._types.FloatArray, m_m: idid._types.OutcomeModel, g_m: idid._types.TreatmentModel, p_m: idid._types.TreatmentModel, *, eps: float = 0.01, nfolds: int = 5) -> idid.dridid.DrIDiDRes
+:canonical: idid.dmlidid.latt_dml_rc
+
+```{autodoc2-docstring} idid.dmlidid.latt_dml_rc
+```
+````

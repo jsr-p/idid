@@ -1,0 +1,339 @@
+# {py:mod}`idid.dridid`
+
+```{py:module} idid.dridid
+```
+
+```{autodoc2-docstring} idid.dridid
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DrIDiDRes <idid.dridid.DrIDiDRes>`
+  - ```{autodoc2-docstring} idid.dridid.DrIDiDRes
+    :summary:
+    ```
+* - {py:obj}`ParamsPanel <idid.dridid.ParamsPanel>`
+  - ```{autodoc2-docstring} idid.dridid.ParamsPanel
+    :summary:
+    ```
+* - {py:obj}`ParamsRc <idid.dridid.ParamsRc>`
+  - ```{autodoc2-docstring} idid.dridid.ParamsRc
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`latt_dr_panel <idid.dridid.latt_dr_panel>`
+  - ```{autodoc2-docstring} idid.dridid.latt_dr_panel
+    :summary:
+    ```
+* - {py:obj}`latt_dr_rc <idid.dridid.latt_dr_rc>`
+  - ```{autodoc2-docstring} idid.dridid.latt_dr_rc
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} latt_dr_panel(params: idid.dridid.ParamsPanel, num_kwargs: idid._types.OutcomeRegressionKwargs | None = None, den_kwargs: idid._types.OutcomeRegressionKwargs | None = None) -> idid.dridid.DrIDiDRes
+:canonical: idid.dridid.latt_dr_panel
+
+```{autodoc2-docstring} idid.dridid.latt_dr_panel
+```
+````
+
+````{py:function} latt_dr_rc(params: idid.dridid.ParamsRc, num_kwargs: idid._types.OutcomeRegressionKwargs | None = None, den_kwargs: idid._types.OutcomeRegressionKwargs | None = None) -> idid.dridid.DrIDiDRes
+:canonical: idid.dridid.latt_dr_rc
+
+```{autodoc2-docstring} idid.dridid.latt_dr_rc
+```
+````
+
+`````{py:class} DrIDiDRes
+:canonical: idid.dridid.DrIDiDRes
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes
+```
+
+````{py:attribute} latt
+:canonical: idid.dridid.DrIDiDRes.latt
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.latt
+```
+
+````
+
+````{py:attribute} se
+:canonical: idid.dridid.DrIDiDRes.se
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.se
+```
+
+````
+
+````{py:attribute} IF
+:canonical: idid.dridid.DrIDiDRes.IF
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.IF
+```
+
+````
+
+````{py:attribute} num
+:canonical: idid.dridid.DrIDiDRes.num
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.num
+```
+
+````
+
+````{py:attribute} den
+:canonical: idid.dridid.DrIDiDRes.den
+:type: float
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.den
+```
+
+````
+
+````{py:attribute} IF_num
+:canonical: idid.dridid.DrIDiDRes.IF_num
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.IF_num
+```
+
+````
+
+````{py:attribute} IF_den
+:canonical: idid.dridid.DrIDiDRes.IF_den
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.IF_den
+```
+
+````
+
+````{py:attribute} extra
+:canonical: idid.dridid.DrIDiDRes.extra
+:type: dict[str, typing.Any] | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.DrIDiDRes.extra
+```
+
+````
+
+`````
+
+`````{py:class} ParamsPanel
+:canonical: idid.dridid.ParamsPanel
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel
+```
+
+````{py:attribute} subset
+:canonical: idid.dridid.ParamsPanel.subset
+:type: polars.DataFrame
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.subset
+```
+
+````
+
+````{py:attribute} X
+:canonical: idid.dridid.ParamsPanel.X
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.X
+```
+
+````
+
+````{py:attribute} dY
+:canonical: idid.dridid.ParamsPanel.dY
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.dY
+```
+
+````
+
+````{py:attribute} dD
+:canonical: idid.dridid.ParamsPanel.dD
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.dD
+```
+
+````
+
+````{py:attribute} E
+:canonical: idid.dridid.ParamsPanel.E
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.E
+```
+
+````
+
+````{py:attribute} Y1
+:canonical: idid.dridid.ParamsPanel.Y1
+:type: idid._types.FloatArray | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.Y1
+```
+
+````
+
+````{py:attribute} Y0
+:canonical: idid.dridid.ParamsPanel.Y0
+:type: idid._types.FloatArray | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.Y0
+```
+
+````
+
+````{py:attribute} D1
+:canonical: idid.dridid.ParamsPanel.D1
+:type: idid._types.FloatArray | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.D1
+```
+
+````
+
+````{py:attribute} D0
+:canonical: idid.dridid.ParamsPanel.D0
+:type: idid._types.FloatArray | None
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsPanel.D0
+```
+
+````
+
+`````
+
+`````{py:class} ParamsRc
+:canonical: idid.dridid.ParamsRc
+
+```{autodoc2-docstring} idid.dridid.ParamsRc
+```
+
+````{py:attribute} subset
+:canonical: idid.dridid.ParamsRc.subset
+:type: polars.DataFrame
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.subset
+```
+
+````
+
+````{py:attribute} X
+:canonical: idid.dridid.ParamsRc.X
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.X
+```
+
+````
+
+````{py:attribute} Y
+:canonical: idid.dridid.ParamsRc.Y
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.Y
+```
+
+````
+
+````{py:attribute} T
+:canonical: idid.dridid.ParamsRc.T
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.T
+```
+
+````
+
+````{py:attribute} D
+:canonical: idid.dridid.ParamsRc.D
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.D
+```
+
+````
+
+````{py:attribute} E
+:canonical: idid.dridid.ParamsRc.E
+:type: idid._types.FloatArray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.dridid.ParamsRc.E
+```
+
+````
+
+`````

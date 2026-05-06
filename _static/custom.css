@@ -1,0 +1,5 @@
+img[src*="table_weighted.svg"] {
+  display: block;
+  width: min(100%, 980px);
+  margin: 1rem auto;
+}

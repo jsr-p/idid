@@ -1,0 +1,159 @@
+# {py:mod}`idid.estimators`
+
+```{py:module} idid.estimators
+```
+
+```{autodoc2-docstring} idid.estimators
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`IDidResult <idid.estimators.IDidResult>`
+  - ```{autodoc2-docstring} idid.estimators.IDidResult
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`estimate <idid.estimators.estimate>`
+  - ```{autodoc2-docstring} idid.estimators.estimate
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} IDidResult
+:canonical: idid.estimators.IDidResult
+
+Bases: {py:obj}`idid.utils.ReprMixin`
+
+```{autodoc2-docstring} idid.estimators.IDidResult
+```
+
+````{py:attribute} estimates
+:canonical: idid.estimators.IDidResult.estimates
+:type: polars.DataFrame
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.estimates
+```
+
+````
+
+````{py:attribute} dp
+:canonical: idid.estimators.IDidResult.dp
+:type: idid.estimators.IDidParams
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.dp
+```
+
+````
+
+````{py:attribute} n
+:canonical: idid.estimators.IDidResult.n
+:type: int
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.n
+```
+
+````
+
+````{py:attribute} periods
+:canonical: idid.estimators.IDidResult.periods
+:type: Periods
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.periods
+```
+
+````
+
+````{py:attribute} latts
+:canonical: idid.estimators.IDidResult.latts
+:type: idid._types.LATTs
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.latts
+```
+
+````
+
+````{py:attribute} units
+:canonical: idid.estimators.IDidResult.units
+:type: polars.DataFrame
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.units
+```
+
+````
+
+````{py:attribute} IFs
+:canonical: idid.estimators.IDidResult.IFs
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.IFs
+```
+
+````
+
+````{py:attribute} IFs_aet
+:canonical: idid.estimators.IDidResult.IFs_aet
+:type: numpy.ndarray
+:value: >
+   None
+
+```{autodoc2-docstring} idid.estimators.IDidResult.IFs_aet
+```
+
+````
+
+````{py:attribute} fail_msg
+:canonical: idid.estimators.IDidResult.fail_msg
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} idid.estimators.IDidResult.fail_msg
+```
+
+````
+
+````{py:method} summary(show_denom: bool = True)
+:canonical: idid.estimators.IDidResult.summary
+
+```{autodoc2-docstring} idid.estimators.IDidResult.summary
+```
+
+````
+
+`````
+
+````{py:function} estimate(data: polars.DataFrame, outcome: str, cohort: str, time: str, unit: str, treatment: str, covariates: list[str] | None = None, balanced: bool = True, control: idid._types.Control = 'never', method: idid._types.Method = 'reg', dml_kwargs: idid._types.DMLKwargs | None = None, num_kwargs: idid._types.OutcomeRegressionKwargs | None = None, den_kwargs: idid._types.OutcomeRegressionKwargs | None = None, verbose: bool = False) -> idid.estimators.IDidResult
+:canonical: idid.estimators.estimate
+
+```{autodoc2-docstring} idid.estimators.estimate
+```
+````
