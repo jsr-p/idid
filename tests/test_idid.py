@@ -6,6 +6,7 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 
 import idid
 from idid.aggregate import group_diff_idid
+from idid._types import FailedLATT
 from idid.dmlidid import (
     latt_dml_panel,
     latt_dml_rc,
@@ -22,6 +23,8 @@ from idid.estimators import (
     CohortTimePair,
     _get_params_period,
     estimate,
+    latt_et_panel,
+    latt_et_rc,
 )
 from idid.sim import (
     sim_stag_panel,
@@ -305,6 +308,72 @@ def test_estimate_with_renamed_public_columns_and_aggregation():
     assert agg.estimates["latt"].is_nan().not_().all()
 
 
+def test_latt_et_panel_valueerror_returns_failedlatt(monkeypatch):
+    df = sim_stag_panel(
+        n=500,
+        T=5,
+        E_cohorts=[0, 2, 3, 4, 5],
+    )
+    pr = CohortTimePair(e=2, t=3, pt=1)
+    res = estimate(
+        df,
+        cohort="E",
+        time="t",
+        outcome="Y_t",
+        treatment="D_t",
+        unit="id",
+        covariates=["X"],
+        control="never",
+        method="dr",
+        balanced=True,
+        verbose=False,
+    )
+
+    def boom(*args, **kwargs):
+        raise ValueError("panel boom")
+
+    monkeypatch.setattr(idid.estimators.dridid, "latt_dr_panel", boom)
+    out = latt_et_panel(res.dp, pr, method="dr")
+
+    assert isinstance(out, FailedLATT)
+    assert out.g == pr.e
+    assert out.t == pr.t
+    assert out.reason == "panel boom"
+
+
+def test_latt_et_rc_valueerror_returns_failedlatt(monkeypatch):
+    df = sim_stag_rc(
+        n=500,
+        T=5,
+        E_cohorts=[0, 2, 3, 4, 5],
+    )
+    pr = CohortTimePair(e=2, t=3, pt=1)
+    res = estimate(
+        df,
+        cohort="E",
+        time="t",
+        outcome="Y_t",
+        treatment="D_t",
+        unit="id",
+        covariates=["X"],
+        control="never",
+        method="dr",
+        balanced=False,
+        verbose=False,
+    )
+
+    def boom(*args, **kwargs):
+        raise ValueError("rc boom")
+
+    monkeypatch.setattr(idid.estimators.dridid, "latt_dr_rc", boom)
+    out = latt_et_rc(res.dp, pr, method="dr")
+
+    assert isinstance(out, FailedLATT)
+    assert out.g == pr.e
+    assert out.t == pr.t
+    assert out.reason == "rc boom"
+
+
 def test_rc_dr_accepts_poisson_nuisance_estimator():
     from dataclasses import dataclass
 
@@ -489,3 +558,74 @@ def test_latt_dr_rc_full_matches_latt_dr_rc():
     assert np.allclose(out.IF, out_full.IF)
     assert np.allclose(out.IF_num, out_full.IF_num)
     assert np.allclose(out.IF_den, out_full.IF_den)
+
+
+def test_align_latts_ifge():
+    """Alignment helper should drop cohorts with no remaining estimates."""
+    T = 8
+    df = idid.sim_stag_rc(
+        n=5_000,
+        T=T,
+        E_cohorts=[0, 2, 3, 4, 5, 6],
+    )
+    res = idid.estimate(
+        df,
+        cohort="E",
+        time="t",
+        outcome="Y_t",
+        treatment="D_t",
+        unit="id",
+        covariates=["X"],
+        control="never",
+        method="dr",
+        balanced=False,
+        verbose=False,
+    )
+    res.estimates = (
+        res.estimates.with_columns(
+            # set {LATT(e, t) = nan | E = t}
+            pl.when(pl.col("E") == pl.col("t"))
+            .then(np.nan)
+            .otherwise(pl.col("latt"))
+            .alias("latt")
+        )
+        .with_columns(
+            # set latt estimates to nan for E = 2
+            pl.when(pl.col("E") == 2)
+            .then(np.nan)
+            .otherwise(pl.col("latt"))
+            .alias("latt")
+        )
+        .with_columns(
+            # set denom estiamte to nan (3, 4)
+            pl.when(pl.col("E") == 3, pl.col("t").eq(4))
+            .then(np.nan)
+            .otherwise(pl.col("denom"))
+            .alias("denom")
+        )
+    )
+
+    from idid.aggregate import (
+        Events,
+        agg_pars_from_res,
+        _ifs_agg_from_ap,
+    )
+
+    ap = agg_pars_from_res(res)
+    ifs_agg = _ifs_agg_from_ap(ap)
+    remaining = sorted(ap.latts["E"].unique().to_list())
+    assert 2 not in remaining
+    assert ifs_agg.ev.tolist() == [0, *remaining]
+    assert ifs_agg.gpc["E"].to_list() == ifs_agg.ev.tolist()
+    assert np.allclose(ifs_agg.pe.sum(), ifs_agg.gpc["pg"].sum())
+
+    for l in [0, 1, 2]:
+        ifa = ifs_agg.if_group_event(Events.dynamic(T, l=l))
+        assert np.allclose(ifa.probs.sum(), 1)
+
+    for t in [3, 4, 5]:
+        ifa = ifs_agg.if_group_event(Events.calendar(t))
+        assert np.allclose(ifa.probs.sum(), 1)
+
+    ifa = ifs_agg.if_group_event(Events.group())
+    assert np.allclose(ifa.probs.sum(), 1)

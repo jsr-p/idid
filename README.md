@@ -15,6 +15,7 @@ Links:
 - Documentation: <https://jsr-p.github.io/idid/>
 - Paper: [Raaschou-Pedersen (2026)](https://arxiv.org/abs/2605.03699)
 - Repository: <https://github.com/jsr-p/idid>
+- PyPI: <https://pypi.org/project/idid-py/>
 
 ## Installation
 

@@ -192,29 +192,39 @@ def latt_et_panel(
     #     pc = drdid.PrelimCheck(subset=subset, G=G.ravel(), X=X, g=g, t=t)
     #     if check_failed := drdid.prelim_check(pc):
     #         print(f"Preliminary check failed: {check_failed}")
+    try:
+        dres = dridid_fn(
+            ParamsPanel(
+                subset=subset,
+                X=X,
+                E=E,
+                dY=pull(subset, "dY", keep_dims=True),
+                dD=pull(subset, "dD", keep_dims=True),
+                Y1=pull(subset, dp.y_col, keep_dims=True),
+                Y0=(
+                    pull(subset, dp.y_col, keep_dims=True)
+                    - pull(subset, "dY", keep_dims=True)
+                ),
+                D1=pull(subset, dp.d_col, keep_dims=True),
+                D0=(
+                    pull(subset, dp.d_col, keep_dims=True)
+                    - pull(subset, "dD", keep_dims=True)
+                ),
+            ),
+            num_kwargs=dp.num_kwargs,
+            den_kwargs=dp.den_kwargs,
+            **(dp.dml_kwargs or {}),
+        )
+    except ValueError as exc:
+        return FailedLATT(
+            latt=np.nan,
+            num=np.nan,
+            denom=np.nan,
+            g=pr.e,
+            t=pr.t,
+            reason=str(exc),
+        )
 
-    dres = dridid_fn(
-        ParamsPanel(
-            subset=subset,
-            X=X,
-            E=E,
-            dY=pull(subset, "dY", keep_dims=True),
-            dD=pull(subset, "dD", keep_dims=True),
-            Y1=pull(subset, dp.y_col, keep_dims=True),
-            Y0=(
-                pull(subset, dp.y_col, keep_dims=True)
-                - pull(subset, "dY", keep_dims=True)
-            ),
-            D1=pull(subset, dp.d_col, keep_dims=True),
-            D0=(
-                pull(subset, dp.d_col, keep_dims=True)
-                - pull(subset, "dD", keep_dims=True)
-            ),
-        ),
-        num_kwargs=dp.num_kwargs,
-        den_kwargs=dp.den_kwargs,
-        **(dp.dml_kwargs or {}),
-    )
     IF = (dp.n / subset.shape[0]) * dres.IF  # (n / n_1) * IF
     IF_aet = (dp.n / subset.shape[0]) * dres.IF_den
     return LATT(
@@ -235,7 +245,7 @@ def latt_et_rc(
     dp: IDidParams,
     pr: CohortTimePair,
     method: Method,
-):
+) -> LATT | FailedLATT:
     match method:
         case "reg":
             dridid_fn = dridid.latt_oreg_rc
@@ -264,19 +274,29 @@ def latt_et_rc(
             t=pr.t,
             reason=check.msg,
         )
-    dres = dridid_fn(
-        ParamsRc(
-            subset=subset,
-            X=dridid.get_xmat(subset, covariates=dp.covariates),
-            Y=pull(subset, dp.y_col, keep_dims=True),
-            D=pull(subset, dp.d_col, keep_dims=True),
-            T=(pull(subset, dp.t_col, keep_dims=True) == pr.t),
-            E=pull(subset, "E", keep_dims=True),
-        ),
-        num_kwargs=dp.num_kwargs,
-        den_kwargs=dp.den_kwargs,
-        **(dp.dml_kwargs or {}),
-    )
+    try:
+        dres = dridid_fn(
+            ParamsRc(
+                subset=subset,
+                X=dridid.get_xmat(subset, covariates=dp.covariates),
+                Y=pull(subset, dp.y_col, keep_dims=True),
+                D=pull(subset, dp.d_col, keep_dims=True),
+                T=(pull(subset, dp.t_col, keep_dims=True) == pr.t),
+                E=pull(subset, "E", keep_dims=True),
+            ),
+            num_kwargs=dp.num_kwargs,
+            den_kwargs=dp.den_kwargs,
+            **(dp.dml_kwargs or {}),
+        )
+    except ValueError as exc:
+        return FailedLATT(
+            latt=np.nan,
+            num=np.nan,
+            denom=np.nan,
+            g=pr.e,
+            t=pr.t,
+            reason=str(exc),
+        )
     IF = (dp.n / subset.shape[0]) * dres.IF  # (n / n_1) * IF
     IF_aet = (dp.n / subset.shape[0]) * dres.IF_den
     gp = (

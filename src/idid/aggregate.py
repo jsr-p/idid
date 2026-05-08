@@ -122,6 +122,20 @@ class Events:
         return lambda ev: ev > 0
 
 
+def _restrict_ifge(ige: IFGroupEvent, available: np.ndarray) -> IFGroupEvent:
+    """Restrict group-event probabilities to available cohorts."""
+    keep = np.isin(ige.ev, available)
+    if not keep.any():
+        return IFGroupEvent(
+            np.empty((ige.if_ge.shape[0], 0)),
+            np.empty(0),
+            np.empty(0, dtype=ige.ev.dtype),
+        )
+    probs = ige.probs[keep]
+    probs = probs / probs.sum()
+    return IFGroupEvent(ige.if_ge[:, keep], probs, ige.ev[keep])
+
+
 class IFsAgg:
     def __init__(self, df: pl.DataFrame, cols: Cols):
         self.df = df
@@ -156,6 +170,7 @@ class IFsAgg:
         self, event_fn: Callable[[np.ndarray], np.ndarray]
     ) -> IFGroupEvent:
         """Computes IF(P(E = e | event)).
+
         Events:
             - Dynamic: (E + l <= T)
             - Calendar: (E <= t)
@@ -175,7 +190,9 @@ class IFsAgg:
         if_ge = if_quotient_rule(
             psi_num=pew, psi_den=psi_den, if_num=if_num, if_den=if_den
         )
-        return IFGroupEvent(if_ge, (pew / pew.sum()).ravel(), self.ev[event])
+        return IFGroupEvent(
+            if_ge=if_ge, probs=(pew / pew.sum()).ravel(), ev=self.ev[event]
+        )
 
     def rep_if_pe(self, e: int, rep: int) -> np.ndarray:
         return np.repeat(self.if_pe[:, [self.e_to_id[e]]], repeats=rep, axis=1)
@@ -185,6 +202,23 @@ class IFsAgg:
 
     def if_pe_cohort(self, e: int) -> np.ndarray:
         return self.if_pe[:, [self.e_to_id[e]]]
+
+    def align_from_latts(self, ap: IDidAggParams) -> IFsAgg:
+        """Aligns object to estimated latts.
+
+        Handles the case of nan estimates.
+        """
+        out = deepcopy(
+            self
+        )  # keep original object usable across repeated calls
+        e_latts = ap.latts[ap.dp.e_col].to_numpy()
+        m_remaining = np.isin(out.ev, e_latts) | (out.ev == 0)
+        out.ev = out.ev[m_remaining]
+        out.pe = out.pe[m_remaining]
+        out.if_pe = out.if_pe[:, m_remaining]
+        out.gpc = out.gpc.filter(pl.col(out.cols.e).is_in(out.ev.tolist()))
+        out.e_to_id = dict(zip(out.ev, range(len(out.ev))))
+        return out
 
 
 def gt_count(
@@ -320,7 +354,8 @@ def _cols_from_dp(dp: IDidParams) -> Cols:
 
 
 def _ifs_agg_from_ap(ap: IDidAggParams) -> IFsAgg:
-    return IFsAgg(df=ap.res.dp.data_orig, cols=_cols_from_dp(ap.dp))
+    ifs_agg = IFsAgg(df=ap.res.dp.data_orig, cols=_cols_from_dp(ap.dp))
+    return ifs_agg.align_from_latts(ap)
 
 
 def _overall_from_if(
@@ -348,10 +383,13 @@ def _agg_event(
 ) -> AggEventResult:
     """Aggregate over cells selected by an event and estimate mask."""
     Ev = pull(ap.latts, ap.dp.e_col)
-    ifa = ifs_agg.if_group_event(event_fn)
+    ifa = _restrict_ifge(ifs_agg.if_group_event(event_fn), np.unique(Ev[m_est]))
 
     if not np.array_equal(ifa.ev, Ev[m_est]):
-        raise ValueError("Event cohorts do not align with selected estimates")
+        raise ValueError(
+            "Event cohorts do not align with selected estimates"
+            f"{ifa.ev} != {Ev[m_est]}"
+        )
 
     latts = pull(ap.latts, "latt")[m_est]
     aets = pull(ap.latts, "denom")[m_est]
@@ -385,7 +423,7 @@ def _agg_event_basic(
 ) -> AggEventResult:
     """Aggregate over cells selected by an event and estimate mask."""
     Ev = pull(ap.latts, ap.dp.e_col)
-    ifa = ifs_agg.if_group_event(event_fn)
+    ifa = _restrict_ifge(ifs_agg.if_group_event(event_fn), np.unique(Ev[m_est]))
 
     if not np.array_equal(ifa.ev, Ev[m_est]):
         raise ValueError("Event cohorts do not align with selected estimates")
@@ -407,6 +445,7 @@ def _agg_event_bal_basic(
 ) -> AggEventResult:
     """Aggregate over cells selected by an event and estimate mask."""
     Ev = pull(ap.latts, ap.dp.e_col)
+    ige = _restrict_ifge(ige, np.unique(Ev[m_est]))
     if not np.array_equal(ige.ev, Ev[m_est]):
         raise ValueError("Event cohorts do not align with selected estimates")
     latts = pull(ap.latts, "latt")[m_est]
@@ -426,6 +465,7 @@ def _agg_event_bal(
 ) -> AggEventResult:
     """Balanced event aggregation with IV/AET weights."""
     Ev = pull(ap.latts, ap.dp.e_col)
+    ige = _restrict_ifge(ige, np.unique(Ev[m_est]))
     if not np.array_equal(ige.ev, Ev[m_est]):
         raise ValueError("Event cohorts do not align with selected estimates")
 
@@ -1200,9 +1240,14 @@ class AggLattResult(ReprMixin):
 def get_filter_nan_atts(atts: pl.DataFrame) -> np.ndarray:
     return (
         atts.select(
-            pl.col("latt").is_not_null()
-            & pl.col("latt").is_not_nan()
-            & pl.col("latt").is_infinite().not_()
+            pl.all_horizontal(
+                [
+                    pl.col(c).is_not_null()
+                    & pl.col(c).is_not_nan()
+                    & ~pl.col(c).is_infinite()
+                    for c in ["latt", "denom", "num"]
+                ]
+            )
         )
         .to_numpy()
         .ravel()
